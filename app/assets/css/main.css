@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "tailwind-animations";
+
+@theme {
+  --color-crema: #f8f1e9;
+  --color-calido: #fffcf8;
+  --color-rosa: #d9a5a5;
+  --color-rosa-hondo: #8c4f5a;
+  --color-dorado: #b8924a;
+  --color-ciruela: #3d2b32;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --ease-resorte: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-crema font-sans font-light text-ciruela antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-rosa-hondo); outline-offset: 4px; }
+}
+
+/* El hilo dorado se dibuja al entrar en pantalla (pathLength="1"). */
+.hilo path { stroke-dasharray: 1; }
+[data-oculto] .hilo path { stroke-dashoffset: 1; }
+.hilo path { transition: stroke-dashoffset 1.8s ease-in-out; }
+
+[data-oculto] { opacity: 0; translate: 0 1.5rem; }
+[data-revelar] { transition: opacity 0.9s ease, translate 0.9s ease; }
+
+@keyframes caer {
+  from { translate: 0 -10vh; rotate: 0deg; }
+  to { translate: var(--deriva) 110vh; rotate: 420deg; }
+}
+@keyframes flotar {
+  50% { translate: 0 -12px; rotate: 8deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
